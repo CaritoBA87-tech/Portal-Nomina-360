@@ -3,5 +3,6 @@
   <Project Path="Nomina.Datos/Nomina.Datos.csproj" />
   <Project Path="Nomina.Entidades/Nomina.Entidades.csproj" />
   <Project Path="Nomina.Logica/Nomina.Logica.csproj" />
+  <Project Path="Nomina.Tests/Nomina.Tests.csproj" />
   <Project Path="Nomina.Web/Nomina.Web.csproj" />
 </Solution>
