@@ -21,7 +21,17 @@
         {
             <div class="alert alert-info d-inline-block">
                 <p class="h5 mb-0">
-                    El ISR más subsidio quincenal es:
+                    El ISR quincenal es:
+                    <strong>@(((decimal)ViewBag.ISR).ToString("C"))</strong>
+                </p>
+
+                <p class="h5 mb-0">
+                    El subsidio es:
+                    <strong>@(((decimal)ViewBag.Subsidio).ToString("C"))</strong>
+                </p>
+
+                <p class="h5 mb-0">
+                    El sueldo final neto quincenal es:
                     <strong>@(((decimal)ViewBag.ResultadoFinal).ToString("C"))</strong>
                 </p>
             </div>

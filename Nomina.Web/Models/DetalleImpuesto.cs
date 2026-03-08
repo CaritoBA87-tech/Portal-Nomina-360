@@ -2,8 +2,8 @@
 {
     public class DetalleImpuesto
     {
-        public decimal LimiteInferior { get; set; }
-        public decimal CuotFija { get; set; }
-        public decimal Porcentaje { get; set; }
+        public decimal resultado { get; set; }
+        public decimal subsidio { get; set; }
+        public decimal isr { get; set; }
     }
 }
