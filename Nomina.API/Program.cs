@@ -1,4 +1,5 @@
 using Microsoft.EntityFrameworkCore;
+using Nomina.API.Middlewares;
 using Nomina.Datos;
 using Nomina.Datos.Auth;
 using Nomina.Datos.Data;
@@ -52,6 +53,8 @@ builder.Services.AddControllers();
 builder.Services.AddOpenApi();
 
 var app = builder.Build();
+
+app.UseMiddleware<ExceptionMiddleware>();
 
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
