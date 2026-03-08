@@ -1,0 +1,28 @@
+# Carpetas de compilación (binarios)
+[Bb]in/
+[Oo]bj/
+[Tt]emp/
+
+# Archivos generados por VS
+.vs/
+*.user
+*.userosscache
+*.sln.doccache
+*.suo
+*.userprefs
+
+# Archivos de BD locales
+*.mdf
+*.ldf
+*.sdf
+
+# Archivos de paquetes Nuget
+packages/
+
+# Archivos temporales del sistema
+Thumbs.db
+Desktop.ini
+
+# Archivo de configuración appsettings
+appsettings.json
+appsettings.Development.json
