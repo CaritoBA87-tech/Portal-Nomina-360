@@ -4,6 +4,7 @@ using Microsoft.EntityFrameworkCore;
 using Nomina.Datos.CodeFirst;
 using Nomina.Logica;
 using Nomina.Logica.Interfaces;
+using Nomina.Logica.Servicios;
 using System.Net.NetworkInformation;
 
 namespace Nomina.API.Controllers
@@ -14,10 +15,12 @@ namespace Nomina.API.Controllers
     public class ImpuestosController : Controller
     {
         private readonly IFiscalRepository _fiscalRepository;
+        private readonly IBitacoraService _bitacora;
 
-        public ImpuestosController(IFiscalRepository fiscalRepository)
+        public ImpuestosController(IFiscalRepository fiscalRepository, IBitacoraService bitacora)
         {
             _fiscalRepository = fiscalRepository;
+            _bitacora = bitacora;
         }
 
         [HttpPost]
@@ -27,6 +30,8 @@ namespace Nomina.API.Controllers
             var subsidio = calculadora.CalcularSubsidioPorSueldo(sueldo);
             var ISR = calculadora.CalcularISRPorSueldo(sueldo);
             var resultado = calculadora.CalcularImpuestoQuincenal(sueldo);
+
+            _bitacora.Registrar(User.Identity.Name, sueldo);
 
             return Ok(new
             {

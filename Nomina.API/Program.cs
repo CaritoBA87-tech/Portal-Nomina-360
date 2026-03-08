@@ -1,12 +1,13 @@
 using Microsoft.EntityFrameworkCore;
+using Nomina.Datos;
 using Nomina.Datos.Auth;
 using Nomina.Datos.Data;
-using Nomina.Logica.Auth;
-using Nomina.Logica.Seg;
-using Scalar.AspNetCore;
-using Nomina.Logica.Interfaces;
 using Nomina.Logica;
-using Nomina.Datos;
+using Nomina.Logica.Auth;
+using Nomina.Logica.Interfaces;
+using Nomina.Logica.Seg;
+using Nomina.Logica.Servicios;
+using Scalar.AspNetCore;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -26,6 +27,7 @@ builder.Services.AddDbContext<NominaDbContext>(options =>
 builder.Services.AddScoped<IUsuarioRepository>(sp => new UsuarioRepository(connectionString));
 builder.Services.AddScoped<IAuthService, AuthService>();
 builder.Services.AddScoped<ITokenService, TokenService>();
+builder.Services.AddScoped<IBitacoraService, BitacoraService>();
 
 builder.Services.AddAuthentication("Bearer")
     .AddJwtBearer(options =>
