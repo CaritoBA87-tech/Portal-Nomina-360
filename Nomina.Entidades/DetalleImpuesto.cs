@@ -9,5 +9,6 @@ namespace Nomina.Entidades
         public decimal LimiteInferior { get; set; }
         public decimal CuotFija { get; set; }
         public decimal Porcentaje { get; set; }
+        public decimal Resultado { get; set; }
     }
 }

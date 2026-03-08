@@ -4,11 +4,19 @@ using Nomina.Datos.Data;
 using Nomina.Logica.Auth;
 using Nomina.Logica.Seg;
 using Scalar.AspNetCore;
+using Nomina.Logica.Interfaces;
+using Nomina.Logica;
+using Nomina.Datos;
 
 var builder = WebApplication.CreateBuilder(args);
 
 //--Cadena de conexión a la base de datos
 var connectionString = builder.Configuration.GetConnectionString("AD.Conexion");
+
+// Registrar la implementación del repositorio
+builder.Services.AddScoped<IFiscalRepository, FiscalRepository>();
+
+builder.Services.AddScoped<Nomina.Datos.Interfaces.IFiscalSQLRepository>(sp => new FiscalSQLRepository(connectionString));
 
 builder.Services.AddDbContext<NominaDbContext>(options =>
     options.UseSqlServer(connectionString)
